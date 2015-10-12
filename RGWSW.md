@@ -1,5 +1,3 @@
-# Welcome to the RGWSW wiki!
-
 ## Background
 RGWSW is a repository for R functions developed by Aqualinc Research Ltd. for modelling of groundwater and surface water hydrological processes.
 Currently we have two general directions:
