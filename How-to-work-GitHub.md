@@ -9,6 +9,7 @@ When the local repository is set up, you need to select its location within your
 * Copy files into the directory of the repository
 * Within the desktop "GitHub" enter summary and description for the commit, then select "Commit"
 * Select "Sync" to update the online repository.
+
 ## How to change files
 Create a branch.
 
