@@ -8,10 +8,4 @@ Currently we have two general directions:
 ## RMMT
 _to be completed_
 ## Groundwater Data Analysis
-The Groundwater Data Analysis tool (GDA-tool) is made up of two primary functions:
 
-vadose.recharge
-
-and
-
-bouss.eigen.
