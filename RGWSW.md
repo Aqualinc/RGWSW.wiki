@@ -5,7 +5,7 @@ Currently we have two general directions:
 1. an R bastardisation of the Rainfall Runoff Modelling Toolbox ([RRMT](http://www3.imperial.ac.uk/ewre/research/software/toolkit)) originally developed by Imperial College London.
 
 2. An R implementation of the Groundwater Data Analysis tool (GDA-tool) originally developed by Vince Bidwell and Lee Burbery at Lincoln Ventures Ltd (now [Lincoln Agritech](http://www.lincolnagritech.co.nz/)) as an Envirolink Project (Project No 420-NRLC50).
-## RMMT
+## [RMMT](https://github.com/Aqualinc/RGWSW/wiki/RMMT)
 _to be completed_
 
 ##[Groundwater Data Analysis](https://github.com/Aqualinc/RGWSW/wiki/Groundwater-Data-Analysis)
