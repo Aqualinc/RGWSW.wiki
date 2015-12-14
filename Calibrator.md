@@ -22,3 +22,6 @@ Also tried along the way:
 using the "optim" function rather than the optimise function. I selected the "L-BFGS-B" method which lets me set the upper and lower bounds of the parameters. I also set a paramater scale so that the Transmissivity and the vadose storage time parameters are on a similar scale. 
 I failed to get the optim function to do more than one iteration.
 
+Tried calibration of PupuMainSpring, got a good result, but when I put the values into Julian's excel, it did not return the same (though it was an improvement).
+
+Tried SpringCreek
