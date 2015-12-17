@@ -11,12 +11,13 @@ then with the optimised Transmisivity and Groundwater Bypass Quantity:
 and output all the various goodness of fit measures, the optimised values and a plot.
 
 ### Current situation
-Currently the code works for the specific case of the Takaka discahege cases with hard-coded aquifer properties.
+Currently the code works for the Takaka discharge cases with hard-coded aquifer properties.
 
-I calibrate on transmissivity and soil storage time for each of the zones. This is done by 
-ammending the bousR2 function so that x is made up of Transmisivity and all of the zone's vadose time constants. I optimised with the SCEoptim function from the "hydromad" package. Gave the transmisivity a 0 to 1 x 10^6 range, and the vadose days 0-5 limits.
-Note that the output parameter is different to "optimise" so subsequent code needed editing.
-It took an hour to calibrate.
+I calibrate on transmissivity and soil storage time for each of the zones. This is done with a bousR2 function with a parameter "x" which is a vector of Transmisivity and all of the zone's vadose time constants. I optimised with the SCEoptim function from the "hydromad" package. Gave the transmisivity a 0 to 1 x 10^6 range, and the vadose days 0-5 limits.
+The Groundwater bypass is optimised using the optim function minimising the mean absolute error.
+The scale factor is optimised using the optim function, maximising the Nash Sutcliffe Efficiency criteria.
+
+For a three aquifer, four zone system it takes about an hour to calibrate.
 I found that sometimes it failed, but re-running it would work. Assume this is related to particular parameter sets causing trouble. Caution was needed to ensure that the scale and offset for the initial calibration are set so that the discharge is not clipped to zero.
 
 Tried calibration of Fishcreek, PupuMainSpring, and SpringCreek and returned a good result. Note that when putting the numbers into Julians model need to back-calculate T/(SL^2) and enter this in the parameters page.
