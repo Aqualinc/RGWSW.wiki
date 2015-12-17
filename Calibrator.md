@@ -11,17 +11,22 @@ then with the optimised Transmisivity and Groundwater Bypass Quantity:
 and output all the various goodness of fit measures, the optimised values and a plot.
 
 ### Current situation
-Currently the code works for the specific case of FishCreek with hard-coded aquifer properties.
+Currently the code works for the specific case of the Takaka discahege cases with hard-coded aquifer properties.
 
-I need to also calibrate on ZoneStorageTime. This should be done as part of the first step.
-So I changed the bousR2 function so that x is made up of Transmisivity and all of the zone's vadose time constants.
-Used the SCEoptim function from the "hydromad" package. Gave the transmisivity a 0 to 1 x 10^6 range, and the vadose days 0-5 limits.
+I calibrate on transmissivity and soil storage time for each of the zones. This is done by 
+ammending the bousR2 function so that x is made up of Transmisivity and all of the zone's vadose time constants. I optimised with the SCEoptim function from the "hydromad" package. Gave the transmisivity a 0 to 1 x 10^6 range, and the vadose days 0-5 limits.
 Note that the output parameter is different to "optimise" so subsequent code needed editing.
-It took an hour to calibrate
-Also tried along the way:
-using the "optim" function rather than the optimise function. I selected the "L-BFGS-B" method which lets me set the upper and lower bounds of the parameters. I also set a paramater scale so that the Transmissivity and the vadose storage time parameters are on a similar scale. 
-I failed to get the optim function to do more than one iteration.
+It took an hour to calibrate.
+I found that sometimes it failed, but re-running it would work. Assume this is related to particular parameter sets causing trouble. Caution was needed to ensure that the scale and offset for the initial calibration are set so that the discharge is not clipped to zero.
 
-Tried calibration of PupuMainSpring, got a good result, but when I put the values into Julian's excel, it did not return the same (though it was an improvement).
+Tried calibration of Fishcreek, PupuMainSpring, and SpringCreek and returned a good result. Note that when putting the numbers into Julians model need to back-calculate T/(SL^2) and enter this in the parameters page.
 
-Tried SpringCreek
+Note: Potential to calibrate everything at once to maximise NSE. Perhaps worth trying to see what the time cost is on calibration.
+
+Came un-stuck when trying to apply it to Toenepi as I don't have a recharge data set. For Takaka this was generated using Irricalc.
+Irricalc is an Aqualinc application written by John Bright that takes climate parameters an soil classes and crop types to determine groundwater recharge. A little bit of background is available from [here](http://ecan.govt.nz/services/resource-consents/Pages/irricalc-guidance.aspx) The program needs to be installed with John's help. This needs to be done.
+
+An alternative to Irricalc is using the soil moisture accounting Catchment Moisture Defecit (CMD) algorithm (Evans JP and Jakeman AJ 1998. Environmental Modelling & Software, 13, 385-393). Caroline converted this to R:
+ sma_cmd.R 
+(found in \\aqualinc-sbs\data\Common Data\R_Scripts\RRtoolbox\sma_cmd.R) 
+This module takes rainfall and evapotranspiration time series with four parameters and generates  a quick flow and slow flow time series. The quick flow can be assumed to contribute directly to stream flow, while the slow flow contributes to groundwater recharge. The four parameters are rainfall and ET adjustment factors, a maximum drainage rate, and a maximum moisture deficit before drainage ceases. Caroline calibrates to these parameters  
