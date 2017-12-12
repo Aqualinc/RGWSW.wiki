@@ -25,7 +25,7 @@ Tried calibration of Fishcreek, PupuMainSpring, and SpringCreek and returned a g
 Note: Potential to calibrate everything at once to maximise NSE. Perhaps worth trying to see what the time cost is on calibration.
 
 Came un-stuck when trying to apply it to Toenepi as I don't have a recharge data set. For Takaka this was generated using Irricalc.
-Irricalc is an Aqualinc application written by John Bright that takes climate parameters an soil classes and crop types to determine groundwater recharge. A little bit of background is available from [here](http://ecan.govt.nz/services/resource-consents/Pages/irricalc-guidance.aspx) The program needs to be installed with John's help. This needs to be done.
+Irricalc is an Aqualinc application written by John Bright that takes climate parameters and soil classes and crop types to determine groundwater recharge. A little bit of background is available from [here](http://ecan.govt.nz/services/resource-consents/Pages/irricalc-guidance.aspx) The program needs to be installed with John's help. This needs to be done.
 
 An alternative to Irricalc is using the soil moisture accounting Catchment Moisture Defecit (CMD) algorithm (Evans JP and Jakeman AJ 1998. Environmental Modelling & Software, 13, 385-393). Caroline converted this to R:
  sma_cmd.R 
